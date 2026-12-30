@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Игорь Глуховский — AI-инженер и продакт-билдер</title>
+<meta name="description" content="Игорь Глуховский — AI-инженер и продакт-билдер. Ключевые кейсы: Северный завоз AI, Цифровой механик, ITAM Community Bot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F5F0;
+    --surface:#EFEBE1;
+    --surface-2:#E8E3D7;
+    --map-bg:#F1EDE3;
+    --ink:#141413;
+    --muted:rgba(20,20,19,.66);
+    --muted-strong:rgba(20,20,19,.55);
+    --hair:rgba(20,20,19,.15);
+    --hair-2:rgba(20,20,19,.30);
+    --accent:#1D4ED8;
+    --accent-dk:#173FA9;
+    --serif:'Playfair Display', Georgia, 'Times New Roman', serif;
+    --sans:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:88px}
+  body{
+    font-family:var(--sans);
+    background:var(--bg);
+    color:var(--ink);
+    font-size:16px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{background:var(--accent);color:#fff}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+  .tnum{font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1}
+  svg{display:block}
+  a{color:var(--accent)}
+  .skip{position:absolute;left:12px;top:-72px;z-index:200;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600;font-size:13px;transition:top .2s}
+  .skip:focus-visible{top:12px}
+
+  /* ---------- header ---------- */
+  .site-header{position:sticky;top:0;z-index:80;background:rgba(247,245,240,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s, background .3s}
+  .site-header.is-scrolled{border-bottom-color:var(--hair)}
+  .header-inner{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,40px);height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-width:0}
+  .brand-mark{width:38px;height:38px;border:1.5px solid var(--ink);display:grid;place-items:center;font:600 12px/1 var(--serif);letter-spacing:.08em;flex:none}
+  .brand-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .brand-name{font-weight:600;font-size:14.5px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-sub{font-size:11.5px;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
+  .nav-desktop{display:flex;gap:26px;align-items:center}
+  .nav-desktop a{position:relative;color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:500;letter-spacing:.01em;padding:8px 0;transition:color .2s}
+  .nav-desktop a:hover{color:var(--ink)}
+  .nav-desktop a.is-current{color:var(--ink)}
+  .nav-desktop a.is-current::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--ink)}
+  .header-actions{display:flex;gap:10px;align-items:center}
+  .icon-link{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid var(--hair-2);border-radius:5px;background:transparent;color:var(--ink);text-decoration:none;font:600 12.5px/1 var(--sans);letter-spacing:.02em;transition:background .2s,border-color .2s,color .2s,transform .15s}
+  .icon-link svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .icon-link:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .icon-link:active{transform:scale(.96)}
+
+  /* ---------- shared ---------- */
+  .wrap{max-width:1240px;margin:0 auto;padding-left:clamp(20px,4vw,40px);padding-right:clamp(20px,4vw,40px)}
+  .btn{display:inline-flex;align-items:center;gap:10px;font:600 14px/1 var(--sans);letter-spacing:.02em;padding:15px 25px;border-radius:5px;border:1px solid transparent;cursor:pointer;text-decoration:none;user-select:none;transition:transform .15s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease}
+  .btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 10px 26px rgba(29,78,216,.20)}
+  .btn-primary:hover{background:var(--accent-dk);border-color:var(--accent-dk);box-shadow:0 12px 30px rgba(29,78,216,.28)}
+  .btn-primary:active{transform:scale(.97)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--hair-2)}
+  .btn-ghost:hover{border-color:var(--ink);background:rgba(20,20,19,.045)}
+  .btn-ghost:active{transform:scale(.97)}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.65,.2,1)}
+  .reveal.is-in{opacity:1;transform:none}
+
+  /* ---------- hero ---------- */
+  .hero{max-width:1240px;margin:0 auto;padding:72px clamp(20px,4vw,40px) 88px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(40px,5.5vw,88px);border-bottom:1px solid var(--hair)}
+  .hero-left{min-width:0}
+  .hero-left>*{animation:rise .8s cubic-bezier(.2,.7,.25,1) both}
+  .hero-left>*:nth-child(1){animation-delay:.05s}
+  .hero-left>*:nth-child(2){animation-delay:.14s}
+  .hero-left>*:nth-child(3){animation-delay:.23s}
+  .hero-left>*:nth-child(4){animation-delay:.32s}
+  .hero-right{animation:rise .9s cubic-bezier(.2,.7,.25,1) .3s both}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(3.1rem,7.6vw,6.2rem);line-height:.97;letter-spacing:-.018em;margin:0 0 28px}
+  .hero h1 em{font-style:italic;font-weight:400}
+  .role{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.1rem,2vw,1.45rem);line-height:1.35;color:var(--ink);margin:0 0 20px}
+  .intro{max-width:66ch;color:var(--muted);font-size:15.5px;line-height:1.75;margin:0 0 32px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-right{border-left:1px solid var(--hair);padding-left:clamp(24px,3vw,44px);display:flex;flex-direction:column;align-self:stretch}
+  .meta-item{display:flex;flex-direction:column;gap:6px;padding:17px 0;border-bottom:1px solid var(--hair)}
+  .meta-item:first-child{padding-top:2px}
+  .meta-label{font-size:11.5px;font-weight:600;letter-spacing:.09em;color:var(--muted-strong)}
+  .meta-value{font-size:15.5px;font-weight:500;line-height:1.45}
+  .side-note{margin-top:auto;padding-top:26px;font-size:13px;color:var(--muted);line-height:1.7}
+
+  /* ---------- sections ---------- */
+  .section{max-width:1240px;margin:0 auto;padding:clamp(60px,7.5vw,96px) clamp(20px,4vw,40px)}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;border-top:1px solid var(--hair);padding-top:28px;margin-bottom:clamp(26px,3.5vw,42px)}
+  .section-title{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.05;letter-spacing:-.015em}
+  .section-note{color:var(--muted);font-size:13.5px;line-height:1.6;max-width:32ch;text-align:right;padding-bottom:5px}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;gap:clamp(18px,2.6vw,34px);overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--hair)}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{Appearance:none;-webkit-appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:13px 4px 15px;cursor:pointer;font:500 15px/1.3 var(--sans);letter-spacing:.005em;color:var(--muted);text-align:left;transition:color .18s,border-color .18s,transform .12s;white-space:nowrap}
+  .tab:hover{color:var(--ink)}
+  .tab.is-active{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+  .tab:active{transform:scale(.97)}
+  .tab-small{display:block;margin-top:4px;font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--muted-strong);transition:color .18s}
+  .tab.is-active .tab-small{color:var(--accent)}
+
+  /* ---------- case panel ---------- */
+  #caseContent{transition:opacity .24s ease,transform .24s ease}
+  #caseContent.is-switching{opacity:0;transform:translateY(12px)}
+  .case-panel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:start;padding-top:clamp(28px,4vw,44px)}
+  .case-kicker{font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--muted);margin-bottom:16px}
+  .case-title{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,3.9vw,2.9rem);line-height:1.04;letter-spacing:-.015em;margin:0 0 18px}
+  .case-desc{font-size:15.5px;line-height:1.72;color:var(--muted);max-width:66ch;margin:0 0 22px}
+  .case-result{padding:14px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.4}
+  .case-facts{list-style:none;margin-top:22px}
+  .case-facts .fact{display:flex;justify-content:space-between;gap:20px;padding:12.5px 0;border-bottom:1px solid var(--hair);font-size:14px}
+  .case-facts dt{color:var(--muted)}
+  .case-facts dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+
+  /* map */
+  .case-right{min-width:0}
+  .map-wrap{position:relative;background:var(--map-bg);border:1px solid var(--hair)}
+  .map-svg{width:100%;height:auto}
+  .landmass{fill:#E9E4D8;stroke:rgba(20,20,19,.20);stroke-width:1.2}
+  .route{fill:none;stroke:rgba(20,20,19,.30);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.15s cubic-bezier(.4,0,.2,1),stroke .25s,opacity .25s,stroke-width .25s}
+  .map-wrap.is-visible .route{stroke-dashoffset:0}
+  .route.is-active{stroke:var(--accent);stroke-width:3;stroke-dasharray:8 10;stroke-dashoffset:0;animation:routedash 1.15s linear infinite}
+  @keyframes routedash{to{stroke-dashoffset:-36}}
+  .map-wrap.has-active .route:not(.is-active){opacity:.16}
+  .node{opacity:0;cursor:pointer;transition:opacity .5s ease}
+  .map-wrap.is-visible .node{opacity:1}
+  .map-wrap.has-active .node:not(.is-hot){opacity:.38}
+  .node-dot{fill:var(--bg);stroke:var(--ink);stroke-width:2;transform-box:fill-box;transform-origin:center;transition:transform .25s,fill .25s,stroke .25s}
+  .hub .node-dot{fill:var(--ink)}
+  .node-ring{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity .25s}
+  .node-hit{fill:transparent}
+  .node.is-hot .node-dot,.node:focus-visible .node-dot{fill:var(--accent);stroke:var(--accent);transform:scale(1.35)}
+  .node.is-hot .node-ring,.node:focus-visible .node-ring{opacity:1}
+  .node:focus{outline:none}
+  .map-labels{position:absolute;inset:0;pointer-events:none}
+  .map-label{position:absolute;font-size:12px;font-weight:600;letter-spacing:.02em;color:rgba(20,20,19,.72);transition:color .2s,opacity .2s;opacity:0;transform:translate(-50%,-165%)}
+  .map-wrap.is-visible .map-label{opacity:1;transition:opacity .5s ease .55s,color .2s}
+  .map-wrap.has-active .map-label:not(.is-hot){opacity:.36}
+  .map-label.is-hot{color:var(--accent);opacity:1!important}
+  .map-tip{position:absolute;z-index:6;min-width:158px;max-width:220px;background:var(--ink);color:#F7F5F0;padding:11px 14px;border-radius:6px;pointer-events:none;opacity:0;transition:opacity .18s ease;box-shadow:0 12px 32px rgba(20,20,19,.24)}
+  .map-tip.is-visible{opacity:1}
+  .map-tip::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:var(--ink);transform:translateX(-50%) rotate(45deg)}
+  .map-tip.is-flipped::after{bottom:auto;top:-5px}
+  .map-tip strong{display:block;font-family:var(--serif);font-weight:500;font-size:16px;letter-spacing:.01em;line-height:1.3}
+  .map-tip .tip-region{display:block;margin-top:2px;font-size:11.5px;opacity:.72;line-height:1.4}
+  .map-tip .tip-role{display:block;margin-top:5px;font-size:11.5px;color:#B9C8FF;letter-spacing:.02em}
+  .map-caption{display:flex;justify-content:space-between;gap:16px;padding-top:12px;margin-top:0;font-size:12px;color:var(--muted)}
+
+  /* spec sheet (non-map cases) */
+  .spec-sheet{padding-top:6px}
+  .spec-big{font-weight:600;font-size:clamp(3.8rem,6.5vw,5.4rem);line-height:1;letter-spacing:-.032em;font-variant-numeric:tabular-nums}
+  .spec-label{margin-top:14px;font-size:15px;color:var(--muted);max-width:36ch;line-height:1.6}
+  .spec-note{margin-top:26px;padding-top:18px;border-top:1px solid var(--hair);font-size:13.5px;color:var(--muted);line-height:1.7;max-width:44ch}
+
+  /* stats */
+  .case-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin-top:clamp(26px,3.6vw,40px);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+  .stat{padding:22px 20px 22px 0;animation:statIn .5s cubic-bezier(.2,.65,.2,1) both}
+  .stat-value{font-weight:600;font-size:clamp(1.3rem,2.1vw,1.7rem);letter-spacing:-.02em;line-height:1.12;font-variant-numeric:tabular-nums}
+  .stat-label{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.45}
+  @keyframes statIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* ---------- index table ---------- */
+  .index-table{border-top:1px solid var(--hair)}
+  .row{border-bottom:1px solid var(--hair);transition:background .25s}
+  .row:hover{background:var(--surface)}
+  .row.is-open{background:var(--surface)}
+  .row-btn{appearance:none;-webkit-appearance:none;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.6fr) minmax(0,1.05fr) auto;gap:clamp(16px,3vw,32px);align-items:baseline;width:100%;padding:22px 10px;text-align:left;background:none;border:0;cursor:pointer}
+  .row-btn:active .row-chev{transform:rotate(180deg) scale(.95)}
+  .row-name{font-family:var(--serif);font-weight:500;font-size:clamp(1.08rem,2vw,1.32rem);line-height:1.28}
+  .row-tag{font-size:11.5px;font-weight:600;letter-spacing:.05em;color:var(--muted-strong);line-height:1.5}
+  .row-result{font-size:13.5px;font-weight:500;color:var(--ink);line-height:1.5;font-variant-numeric:tabular-nums}
+  .row-chev{width:30px;height:30px;border:1px solid var(--hair-2);border-radius:999px;display:grid;place-items:center;justify-self:end;transition:transform .35s ease,border-color .25s,color .25s;color:var(--ink)}
+  .row-chev svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .row.is-open .row-chev{transform:rotate(180deg);border-color:var(--accent);color:var(--accent)}
+  .row-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.65,.2,1)}
+  .row.is-open .row-body{grid-template-rows:1fr}
+  .row-body-inner{overflow:hidden;min-height:0}
+  .row-body-content{padding:2px 10px 24px;max-width:72ch}
+  .row-body-content p{font-size:14.5px;line-height:1.72;color:var(--muted)}
+
+  /* ---------- CTA ---------- */
+  .cta-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start;padding-top:6px}
+  .cta-copy{margin-top:18px;font-size:15.5px;line-height:1.72;color:var(--muted);max-width:62ch}
+  .cta-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+  .cta-note{margin-top:18px;font-size:12.5px;color:var(--muted-strong);max-width:44ch;line-height:1.6}
+  .cta-right{border-left:1px solid var(--hair);padding-left:clamp(22px,3vw,40px);display:flex;flex-direction:column}
+
+  /* ---------- footer ---------- */
+  .site-footer{border-top:1px solid var(--hair)}
+  .footer-inner{max-width:1240px;margin:0 auto;padding:20px clamp(20px,4vw,40px);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+  .footer-inner a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--hair-2);transition:text-decoration-color .2s}
+  .footer-inner a:hover{text-decoration-color:var(--ink)}
+
+  /* ---------- print ---------- */
+  #resume-print{display:none}
+  @page{size:A4;margin:16mm 18mm}
+  @media print{
+    body{background:#fff}
+    .site-header,.skip,main,.site-footer{display:none!important}
+    #resume-print{display:block!important;max-width:720px;margin:0 auto;font-family:var(--sans);color:#141413}
+    .rp-head h1{font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:-.01em;line-height:1.1}
+    .rp-role{font-family:var(--serif);font-style:italic;font-size:16px;margin-top:8px;color:#141413}
+    .rp-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;padding:12px 0;border-top:1px solid #141413;border-bottom:1px solid #141413;font-size:13px}
+    .rp-sec{margin-top:22px;break-inside:avoid}
+    .rp-sec h2{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:lowercase;border-bottom:1px solid #141413;padding-bottom:8px;margin-bottom:10px}
+    .rp-sec ul{list-style:none}
+    .rp-sec li{padding:7px 0;border-bottom:1px solid rgba(20,20,19,.18);font-size:12.5px;line-height:1.65;color:#141413}
+    .rp-foot{margin-top:26px;padding-top:12px;border-top:1px solid #141413;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:#444}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1024px){
+    .hero{grid-template-columns:1fr;padding-top:56px}
+    .hero-right{border-left:0;padding-left:0;border-top:1px solid var(--hair);padding-top:8px;margin-top:8px}
+    .side-note{margin-top:18px;padding-bottom:4px}
+    .case-panel{grid-template-columns:1fr;gap:36px}
+    .cta-grid{grid-template-columns:1fr}
+    .cta-right{border-left:0;padding-left:0;border-top:1px solid var(--hair);padding-top:6px}
+    .section-note{text-align:left}
+    .section-head{flex-direction:column;align-items:flex-start;gap:16px}
+  }
+  @media (max-width:860px){
+    .nav-desktop{display:none}
+  }
+  @media (max-width:720px){
+    .icon-link span{display:none}
+    .icon-link{padding:10px}
+    .brand-sub{display:none}
+    .hero h1{font-size:clamp(2.7rem,13vw,3.6rem)}
+    .row-btn{grid-template-columns:minmax(0,1fr) auto;gap:12px;row-gap:6px}
+    .row-tag{display:none}
+    .row-result{grid-column:1;font-size:12.5px;color:var(--muted)}
+    .row-chev{grid-row:1;grid-column:2}
+    .map-label{font-size:10.5px}
+  }
+  @media (max-width:560px){
+    .hero-cta .btn{width:100%;justify-content:center}
+    .cta-actions .btn{width:100%;justify-content:center}
+    .header-inner{height:60px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К основному контенту</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="Игорь Глуховский — на главную">
+      <span class="brand-mark">ИГ</span>
+      <span class="brand-text">
+        <span class="brand-name">Игорь Глуховский</span>
+        <span class="brand-sub">AI-инженер · продакт-билдер</span>
+      </span>
+    </a>
+    <nav class="nav-desktop" aria-label="Основная навигация">
+      <a href="#cases" data-nav="cases">Кейсы</a>
+      <a href="#projects" data-nav="projects">Проекты</a>
+      <a href="#contacts" data-nav="contacts">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-link" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+        <span>Telegram</span>
+      </a>
+      <a class="icon-link" href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5a5.93 5.93 0 0 0-1.42-2.8A5.03 5.03 0 0 0 14.91 2.4c-.28.01-.56.06-.83.14a5.9 5.9 0 0 0-2.34 0 5.03 5.03 0 0 0-2.22.06A5.05 5.05 0 0 0 4.58 3c-.71 1.2-.96 2.42-.58 3.5.26 1.12.91 2.26.9 3.59 0 3.5 3.42 5.5 6.86 5.5.36.88.72 1.66 1.14 2.36V22"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top" aria-label="Профиль">
+    <div class="hero-left">
+      <h1>Игорь<br><em>Глуховский</em></h1>
+      <p class="role">AI-инженер и продакт-билдер</p>
+      <p class="intro">Проекты — от мультиагентных систем логистики Крайнего Севера до офлайн-тренажёров и Telegram-продуктов: исследование, модель, интерфейс и запуск в одном цикле. НИТУ МИСИС (Бизнес-информатика), PM в ITAM.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" data-print type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4.5 20.5h15"/></svg>
+          Скачать резюме PDF
+        </button>
+        <a class="btn btn-ghost" href="#cases">
+          Смотреть кейсы
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+        </a>
+      </div>
+    </div>
+    <aside class="hero-right" aria-label="Краткий профиль">
+      <div class="meta-item">
+        <span class="meta-label">Образование</span>
+        <span class="meta-value">НИТУ МИСИС · Бизнес-информатика</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Текущая роль</span>
+        <span class="meta-value">Product Manager в ITAM</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Фокус</span>
+        <span class="meta-value">AI и продуктовые системы</span>
+      </div>
+      <p class="side-note">Ответы — в Telegram. Код и артефакты — в GitHub.</p>
+    </aside>
+  </section>
+
+  <!-- ============ CASES ============ -->
+  <section class="section reveal" id="cases" aria-labelledby="casesTitle">
+    <div class="section-head">
+      <h2 class="section-title" id="casesTitle">Ключевые кейсы</h2>
+      <p class="section-note">Три лучших кейса · переключение без перезагрузки</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Ключевые кейсы">
+      <button class="tab is-active" role="tab" id="tab-north" aria-selected="true" aria-controls="casePanel" data-case="north">Северный завоз AI<span class="tab-small">IX Авиахакатон МАИ</span></button>
+      <button class="tab" role="tab" id="tab-mechanic" aria-selected="false" aria-controls="casePanel" data-case="mechanic" tabindex="-1">Цифровой механик<span class="tab-small">Софтлайн Решения</span></button>
+      <button class="tab" role="tab" id="tab-bot" aria-selected="false" aria-controls="casePanel" data-case="bot" tabindex="-1">ITAM Community Bot<span class="tab-small">Product Manager</span></button>
+    </div>
+
+    <div class="case-content" id="caseContent">
+      <div class="case-panel" role="tabpanel" id="casePanel" aria-labelledby="tab-north" aria-live="polite" tabindex="0">
+        <div class="case-left" id="caseLeft"></div>
+        <div class="case-right" id="caseRight"></div>
+      </div>
+      <div class="case-stats" id="caseStats" role="list"></div>
+    </div>
+  </section>
+
+  <!-- ============ INDEX ============ -->
+  <section class="section reveal" id="projects" aria-labelledby="projectsTitle">
+    <div class="section-head">
+      <h2 class="section-title" id="projectsTitle">Остальные проекты</h2>
+      <p class="section-note">Награды, пилоты и продукты · клик раскрывает детали</p>
+    </div>
+    <div class="index-table" id="indexTable">
+
+      <div class="row">
+        <button class="row-btn" aria-expanded="false" aria-controls="rowBody1" id="rowBtn1">
+          <span class="row-name">82-е «Дни науки» НИТУ МИСИС</span>
+          <span class="row-tag">Учёба · результат</span>
+          <span class="row-result tnum">1-е место · сольный доклад</span>
+          <span class="row-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="row-body" id="rowBody1" role="region" aria-labelledby="rowBtn1">
+          <div class="row-body-inner"><div class="row-body-content">
+            <p>Сольный доклад на 82-й научной конференции НИТУ МИСИС. Именно этот доклад занял первое место: короткая структура — постановка, результат, вывод — и никакой сухой отчётности.</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="row-btn" aria-expanded="false" aria-controls="rowBody2" id="rowBtn2">
+          <span class="row-name">Praktika.PRO</span>
+          <span class="row-tag">Бизнес · пилот</span>
+          <span class="row-result tnum">Коммерческий пилот</span>
+          <span class="row-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="row-body" id="rowBody2" role="region" aria-labelledby="rowBtn2">
+          <div class="row-body-inner"><div class="row-body-content">
+            <p>Пилот проекта Praktika.PRO: фаза коммерческого пилота. Задача стадии — закрыть требования реальных пользователей практик и перейти от закрытого формата к запуску.</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="row-btn" aria-expanded="false" aria-controls="rowBody3" id="rowBtn3">
+          <span class="row-name">«Простор AI» v3.0</span>
+          <span class="row-tag">Продукт · AI</span>
+          <span class="row-result tnum">v3.0 · риелтор + Telegram</span>
+          <span class="row-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="row-body" id="rowBody3" role="region" aria-labelledby="rowBtn3">
+          <div class="row-body-inner"><div class="row-body-content">
+            <p>AI-ассистент для риелтора: Telegram Mini App и CRM. Версия 3.0 — текущее развитие продукта, фокус на скорости взаимодействия с клиентом.</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="row-btn" aria-expanded="false" aria-controls="rowBody4" id="rowBtn4">
+          <span class="row-name">VMACH-assistant</span>
+          <span class="row-tag">Продукт · обучение</span>
+          <span class="row-result tnum">Офлайн-тренажёр</span>
+          <span class="row-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="row-body" id="rowBody4" role="region" aria-labelledby="rowBtn4">
+          <div class="row-body-inner"><div class="row-body-content">
+            <p>Офлайн-тренажёр по архитектуре вычислительных машин: без подключения к сети и без внешнего оператора. Состояние — локальный инструмент для изучения ЭВМ.</p>
+          </div></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ CONTACTS ============ -->
+  <section class="section reveal" id="contacts" aria-labelledby="contactsTitle">
+    <div class="section-head">
+      <h2 class="section-title" id="contactsTitle">Обсудим ваш следующий AI-продукт?</h2>
+      <p class="section-note">Резюме, связь и контакты</p>
+    </div>
+    <div class="cta-grid">
+      <div class="cta-left">
+        <p class="cta-copy">Сценарии — от мультиагентной логистики до офлайн-обучения. Напишите — разберём задачу и предложим первый шаг.</p>
+        <div class="cta-actions">
+          <button class="btn btn-primary" data-print type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4.5 20.5h15"/></svg>
+            Скачать резюме PDF
+          </button>
+          <a class="btn btn-ghost" href="https://t.me/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+            Telegram
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5a5.93 5.93 0 0 0-1.42-2.8A5.03 5.03 0 0 0 14.91 2.4c-.28.01-.56.06-.83.14a5.9 5.9 0 0 0-2.34 0 5.03 5.03 0 0 0-2.22.06A5.05 5.05 0 0 0 4.58 3c-.71 1.2-.96 2.42-.58 3.5.26 1.12.91 2.26.9 3.59 0 3.5 3.42 5.5 6.86 5.5.36.88.72 1.66 1.14 2.36V22"/></svg>
+            GitHub
+          </a>
+        </div>
+        <p class="cta-note">Кнопка открывает окно печати — выберите «Сохранить как PDF».</p>
+      </div>
+      <aside class="cta-right" aria-label="Каналы связи">
+        <div class="meta-item">
+          <span class="meta-label">Telegram</span>
+          <span class="meta-value">для быстрого ответа</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">GitHub</span>
+          <span class="meta-value">код и артефакты</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Резюме</span>
+          <span class="meta-value">PDF-версия профиля</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>© 2025 · Игорь Глуховский · НИТУ МИСИС · ITAM</span>
+    <span><a href="https://t.me/" target="_blank" rel="noopener">Telegram</a> · <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<!-- Printable resume -->
+<div id="resume-print" aria-hidden="true">
+  <header class="rp-head">
+    <h1>Игорь Глуховский</h1>
+    <p class="rp-role">AI-инженер и продакт-билдер</p>
+    <div class="rp-meta">
+      <span>НИТУ МИСИС — Бизнес-информатика</span>
+      <span>Product Manager в ITAM</span>
+    </div>
+  </header>
+  <section class="rp-sec">
+    <h2>Ключевые результаты</h2>
+    <ul>
+      <li><strong>Северный завоз AI</strong> — 1-е место (500 000 ₽), IX Авиахакатон МАИ, кейс Т1. +243,95 млн ₽ экономии · −18,4% MAE · ROC-AUC 0,9979 · HiGHS &lt;12 мс</li>
+      <li><strong>Цифровой механик</strong> — Топ-12, 100/100 на техническом этапе. ИИкузница «Софтлайн Решения»</li>
+      <li><strong>ITAM Community Bot</strong> — Product Manager. 45 задач в работе, аудит 131 эндпоинта</li>
+      <li><strong>82-е «Дни науки» НИТУ МИСИС</strong> — 1-е место, сольный доклад</li>
+    </ul>
+  </section>
+  <section class="rp-sec">
+    <h2>Проекты</h2>
+    <ul>
+      <li>Praktika.PRO — коммерческий пилот</li>
+      <li>«Простор AI» v3.0 — AI-ассистент риелтора + Telegram Mini App + CRM</li>
+      <li>VMACH-assistant — офлайн-тренажёр по архитектуре ЭВМ</li>
+    </ul>
+  </section>
+  <footer class="rp-foot">
+    <span>Telegram · GitHub — по контактам на сайте</span>
+    <span>© 2025 · Игорь Глуховский</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const $ = (s, c)=> (c||document).querySelector(s);
+  const $$ = (s, c)=> Array.from((c||document).querySelectorAll(s));
+
+  /* ---------- header ---------- */
+  const header = $('#siteHeader');
+  const onScroll = ()=> header.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* ---------- reveal on scroll ---------- */
+  const revealIO = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('is-in'); revealIO.unobserve(e.target); } });
+  },{threshold:.1});
+  $$('.reveal').forEach(el=>revealIO.observe(el));
+
+  /* ---------- active nav ---------- */
+  const navLinks = $$('.nav-desktop a');
+  const secIO = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        navLinks.forEach(l=>l.classList.toggle('is-current', l.dataset.nav === e.target.id));
+      }
+    });
+  },{rootMargin:'-38% 0px -55% 0px'});
+  ['cases','projects','contacts'].forEach(id=>{ const el=document.getElementById(id); if(el) secIO.observe(el); });
+
+  /* ---------- cases data ---------- */
+  const CASES = {
+    north:{
+      kicker:'IX Авиахакатон МАИ · Кейс Т1',
+      title:'Северный завоз AI',
+      desc:'Мультиагентная система логистики Крайнего Севера. Планирует маршруты, распределяет ресурсы и считает экономию по северным хабам — от Архангельска до Чукотки.',
+      result:'1-е место · 500 000 ₽ · IX Авиахакатон МАИ',
+      facts:[
+        ['Формат','Мультиагентная система'],
+        ['Конкурс','IX Авиахакатон МАИ'],
+        ['Кейс','Т1'],
+        ['Место','1-е место · 500 000 ₽']
+      ],
+      stats:[
+        ['+243,95 млн ₽','экономия логистики'],
+        ['−18,4%','снижение MAE'],
+        ['0,9979','ROC-AUC'],
+        ['<12 мс','оптимизатор HiGHS']
+      ],
+      visual:'map'
+    },
+    mechanic:{
+      kicker:'ИИкузница «Софтлайн Решения»',
+      title:'Цифровой механик',
+      desc:'«Цифровой механик» — проект ИИкузницы «Софтлайн Решения». Результат итоговой оценки: Топ-12 на внешнем этапе и 100/100 на техническом этапе.',
+      result:'Топ-12 · 100/100 на техническом этапе',
+      facts:[
+        ['Проект','«Цифровой механик»'],
+        ['Организация','ИИкузница «Софтлайн Решения»'],
+        ['Итог','Топ-12'],
+        ['Технический этап','100/100']
+      ],
+      stats:[
+        ['100/100','баллы технического этапа'],
+        ['Топ-12','итог награды']
+      ],
+      visual:'spec',
+      spec:{ big:'100/100', label:'баллов на техническом этапе', note:'Проект «Цифровой механик» · ИИкузница «Софтлайн Решения» · Топ-12' }
+    },
+    bot:{
+      kicker:'Product Manager · проект',
+      title:'ITAM Community Bot',
+      desc:'ITAM Community Bot — проект, которым я управляю как Product Manager. В работе 45 задач; аудит API-слоя — 131 эндпоинта.',
+      result:'45 задач в работе · аудит 131 эндпоинта',
+      facts:[
+        ['Роль','Product Manager'],
+        ['Задач в работе','45'],
+        ['Аудит','131 эндпоинта']
+      ],
+      stats:[
+        ['45','задач в работе'],
+        ['131','эндпоинтов аудита']
+      ],
+      visual:'spec',
+      spec:{ big:'45', label:'задач в работе', note:'Аудит 131 эндпоинта · Product Manager' }
+    }
+  };
+
+  /* ---------- map template ---------- */
+  function mapHtml(){
+    return `
+    <div class="map-wrap">
+      <svg class="map-svg" viewBox="0 0 680 520" role="img" aria-label="Схематичная карта арктических маршрутов доставки">
+        <g fill="none" stroke="rgba(20,20,19,.10)" stroke-width="1">
+          <path d="M0 245 Q340 275 680 242"/>
+          <path d="M0 336 Q340 366 680 330"/>
+          <path d="M0 432 Q340 462 680 426"/>
+          <path d="M140 0 C150 160 118 360 150 520"/>
+          <path d="M340 0 C330 170 350 380 338 520"/>
+          <path d="M540 0 C530 160 560 360 536 520"/>
+        </g>
+        <path class="landmass" d="M0 0 H680 V118 C636 148 566 196 486 184 C398 172 356 112 262 152 C170 192 82 158 0 184 Z"/>
+        <g fill="none">
+          <path id="r1" class="route" style="transition-delay:.35s" pathLength="1" d="M215 440 C120 340 66 250 105 152"/>
+          <path id="r2" class="route" style="transition-delay:.5s" pathLength="1" d="M215 440 C168 318 226 190 296 98"/>
+          <path id="r3" class="route" style="transition-delay:.65s" pathLength="1" d="M215 440 C330 350 396 248 486 160"/>
+          <path id="r4" class="route" style="transition-delay:.8s" pathLength="1" d="M215 440 C390 432 528 330 618 228"/>
+        </g>
+        <g>
+          <g class="node hub" data-key="arkh" tabindex="0" role="button" aria-label="Архангельск — южный хаб" data-city="Архангельск" data-region="Архангельская область" data-role="Южный хаб · точка запуска" data-routes="r1,r2,r3,r4" data-x="215" data-y="440">
+            <circle class="node-ring" cx="215" cy="440" r="11"/><circle class="node-dot" cx="215" cy="440" r="6"/><circle class="node-hit" cx="215" cy="440" r="19"/>
+          </g>
+          <g class="node" data-key="мурманск" tabindex="0" role="button" aria-label="Мурманск — северный хаб" data-city="Мурманск" data-region="Мурманская область" data-role="Северный хаб" data-routes="r1" data-x="105" data-y="152" style="transition-delay:.15s">
+            <circle class="node-ring" cx="105" cy="152" r="9.5"/><circle class="node-dot" cx="105" cy="152" r="5"/><circle class="node-hit" cx="105" cy="152" r="18"/>
+          </g>
+          <g class="node" data-key="vorakuta" tabindex="0" role="button" aria-label="Воркута — северный хаб" data-city="Воркута" data-region="Ямал (ЯНАО)" data-role="Северный хаб" data-routes="r2" data-x="296" data-y="98" style="transition-delay:.3s">
+            <circle class="node-ring" cx="296" cy="98" r="9.5"/><circle class="node-dot" cx="296" cy="98" r="5"/><circle class="node-hit" cx="296" cy="98" r="18"/>
+          </g>
+          <g class="node" data-key="norilsk" tabindex="0" role="button" aria-label="Норильск — северный хаб" data-city="Норильск" data-region="Красноярский край" data-role="Северный хаб" data-routes="r3" data-x="486" data-y="160" style="transition-delay:.45s">
+            <circle class="node-ring" cx="486" cy="160" r="9.5"/><circle class="node-dot" cx="486" cy="160" r="5"/><circle class="node-hit" cx="486" cy="160" r="18"/>
+          </g>
+          <g class="node" data-key="pevek" tabindex="0" role="button" aria-label="Певек — северный хаб" data-city="Певек" data-region="Чукотский АО" data-role="Северный хаб" data-routes="r4" data-x="618" data-y="228" style="transition-delay:.6s">
+            <circle class="node-ring" cx="618" cy="228" r="9.5"/><circle class="node-dot" cx="618" cy="228" r="5"/><circle class="node-hit" cx="618" cy="228" r="18"/>
+          </g>
+        </g>
+      </svg>
+      <div class="map-labels" aria-hidden="true">
+        <span class="map-label" data-key="мурманск" style="left:15.4%;top:29.4%;transform:translate(-6%,-170%)">Мурманск</span>
+        <span class="map-label" data-key="vorakuta" style="left:43.5%;top:18.8%;transform:translate(-50%,-170%)">Воркута</span>
+        <span class="map-label" data-key="norilsk" style="left:71.5%;top:30.7%;transform:translate(-50%,-170%)">Норильск</span>
+        <span class="map-label" data-key="pevek" style="left:90.9%;top:43.9%;transform:translate(-100%,-170%)">Певек</span>
+        <span class="map-label" data-key="arkh" style="left:31.6%;top:84.6%;transform:translate(-50%,60%)">Архангельск</span>
+      </div>
+      <div class="map-tip" role="status"></div>
+    </div>
+    <div class="map-caption"><span>Схема маршрутов · схематично, не в масштабе</span><span class="tnum">5 хабов · 4 маршрута</span></div>`;
+  }
+
+  /* ---------- render ---------- */
+  const caseContent = $('#caseContent');
+  const caseLeft = $('#caseLeft');
+  const caseRight = $('#caseRight');
+  const caseStats = $('#caseStats');
+  const panel = $('#casePanel');
+  const tabs = $$('.tab');
+  const mapIO = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('is-visible'); mapIO.unobserve(e.target); } });
+  },{threshold:.2});
+
+  function specHtml(spec){
+    return `<div class="spec-sheet">
+      <div class="spec-big tnum">${spec.big}</div>
+      <p class="spec-label">${spec.label}</p>
+      <p class="spec-note">${spec.note}</p>
+    </div>`;
+  }
+  function leftHtml(c){
+    return `<p class="case-kicker">${c.kicker}</p>
+      <h3 class="case-title">${c.title}</h3>
+      <p class="case-desc">${c.desc}</p>
+      <p class="case-result tnum">${c.result}</p>
+      <dl class="case-facts">${c.facts.map(f=>`<div class="fact"><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>`;
+  }
+  function statsHtml(c){
+    caseStats.innerHTML = c.stats.map((s,i)=>
+      `<div class="stat" role="listitem" style="animation-delay:${i*90}ms"><div class="stat-value tnum">${s[0]}</div><div class="stat-label">${s[1]}</div></div>`
+    ).join('');
+  }
+  function observeMap(){ $$('.map-wrap', caseRight).forEach(w=>mapIO.observe(w)); }
+  function render(key){
+    const c = CASES[key];
+    panel.setAttribute('aria-labelledby','tab-'+key);
+    caseLeft.innerHTML = leftHtml(c);
+    caseRight.innerHTML = (key==='north' ? mapHtml() : specHtml(c.spec));
+    statsHtml(c);
+    observeMap();
+  }
+
+  let current = 'north';
+  let switchTimer = null;
+  function select(key, focus){
+    if(key === current) return;
+    current = key;
+    tabs.forEach(t=>{
+      const active = t.dataset.case === key;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', String(active));
+      t.tabIndex = active ? 0 : -1;
+      if(focus && active) t.focus();
+    });
+    caseContent.classList.add('is-switching');
+    clearTimeout(switchTimer);
+    switchTimer = setTimeout(()=>{
+      render(key);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>caseContent.classList.remove('is-switching')));
+    }, 230);
+  }
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click', ()=>select(t.dataset.case));
+    t.addEventListener('keydown', (e)=>{
+      if(e.key==='ArrowRight' || e.key==='ArrowLeft'){
+        e.preventDefault();
+        const dir = e.key==='ArrowRight' ? 1 : -1;
+        const next = tabs[(i + dir + tabs.length) % tabs.length];
+        select(next.dataset.case, true);
+      }
+    });
+  });
+
+  /* ---------- map hover / pin ---------- */
+  let pinned = null;
+  function findWrap(){ return $('#caseRight .map-wrap'); }
+  function showTip(node){
+    const wrap = findWrap(); if(!wrap) return;
+    const tip = $('.map-tip', wrap);
+    tip.innerHTML = `<strong>${node.dataset.city}</strong><span class="tip-region">${node.dataset.region}</span><span class="tip-role">${node.dataset.role}</span>`;
+    wrap.classList.add('has-active');
+    $$('.route', wrap).forEach(r=> r.classList.toggle('is-active', node.dataset.routes.split(',').includes(r.id)));
+    $$('.node', wrap).forEach(n=> n.classList.toggle('is-hot', n===node));
+    $$('.map-label', wrap).forEach(l=>{
+      const hot = l.dataset.key === node.dataset.key;
+      l.classList.toggle('is-hot', hot);
+      l.classList.toggle('is-dim', !hot);
+    });
+    const x = parseFloat(node.dataset.x), y = parseFloat(node.dataset.y);
+    tip.style.visibility = 'hidden';
+    tip.classList.add('is-visible');
+    const w = wrap.clientWidth, h = wrap.clientHeight;
+    const tipW = tip.offsetWidth;
+    let px = x/680*w, py = y/520*h;
+    const half = tipW/2;
+    px = Math.max(half+8, Math.min(w-half-8, px));
+    const below = y/520 < 0.30;
+    tip.style.left = px + 'px';
+    tip.style.top = py + 'px';
+    tip.style.transform = below ? 'translate(-50%, 18px)' : 'translate(-50%, calc(-100% - 18px))';
+    tip.classList.toggle('is-flipped', below);
+    tip.style.visibility = '';
+  }
+  function hideTip(force){
+    const wrap = findWrap(); if(!wrap) return;
+    if(pinned && !force){ showTip(pinned); return; }
+    wrap.classList.remove('has-active');
+    $$('.route.is-active', wrap).forEach(r=>r.classList.remove('is-active'));
+    $$('.node.is-hot', wrap).forEach(n=>n.classList.remove('is-hot'));
+    $$('.map-label.is-hot,.map-label.is-dim', wrap).forEach(l=>l.classList.remove('is-hot','is-dim'));
+    const tip = $('.map-tip', wrap);
+    if(tip){ tip.classList.remove('is-visible'); }
+  }
+  caseRight.addEventListener('mouseover', (e)=>{
+    const n = e.target.closest && e.target.closest('.node');
+    if(n) showTip(n);
+  });
+  caseRight.addEventListener('mouseout', (e)=>{
+    const n = e.target.closest && e.target.closest('.node');
+    if(!n) return;
+    if(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.node')) return;
+    hideTip();
+  });
+  caseRight.addEventListener('focusin', (e)=>{
+    const n = e.target.closest && e.target.closest('.node');
+    if(n) showTip(n);
+  });
+  caseRight.addEventListener('focusout', (e)=>{
+    const n = e.target.closest && e.target.closest('.node');
+    if(n) hideTip();
+  });
+  caseRight.addEventListener('click', (e)=>{
+    const n = e.target.closest && e.target.closest('.node');
+    if(!n){
+      if(pinned){ pinned = null; hideTip(true); }
+      return;
+    }
+    if(pinned === n){ pinned = null; hideTip(true); }
+    else { pinned = n; showTip(n); }
+  });
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape'){ pinned = null; hideTip(true); }
+  });
+
+  /* ---------- accordion ---------- */
+  $$('.row-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const row = btn.closest('.row');
+      const wasOpen = row.classList.contains('is-open');
+      $$('.row.is-open').forEach(r=>{
+        r.classList.remove('is-open');
+        $('.row-btn', r).setAttribute('aria-expanded','false');
+      });
+      if(!wasOpen){
+        row.classList.add('is-open');
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* ---------- print / PDF ---------- */
+  $$('[data-print]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ window.print(); });
+  });
+
+  /* ---------- init ---------- */
+  render('north');
+})();
+</script>
+</body>
+</html>

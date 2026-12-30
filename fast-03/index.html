@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Игорь Глуховский, AI-инженер и продакт-билдер</title>
+<meta name="description" content="Портфолио Игоря Глуховского: «Северный завоз AI» (1-е место, IX Авиахакатон МАИ), ITAM Community Bot, «Цифровой механик» и другие проекты.">
+<meta name="theme-color" content="#0D0E10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315171A'/%3E%3Cpath d='M7 22 14 12l5 6 6-9' fill='none' stroke='%23EDEDEF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<!-- В Space Grotesk нет кириллицы, поэтому заголовки набраны Onest, а текст и цифры Inter. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Onest:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0D0E10; --surface:#15171A; --raised:#202327; --sea:#101214; --land:#1B1E22;
+  --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.18);
+  --text:#EDEDEF; --muted:#A1A1AA; --ice:#7DD3FC;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --pad:clamp(16px,4vw,40px);
+  --display:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scrollbar-color:#3A3E45 var(--bg)}
+body{
+  font:400 1rem/1.6 var(--body);color:var(--text);background:var(--bg);
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+ul,ol,dl{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit;color:inherit;font-variant-numeric:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+::selection{background:var(--ice);color:#0D0E10}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance}
+h2{font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem);line-height:1.15;letter-spacing:-.02em}
+.wrap{max-width:calc(1200px + var(--pad)*2);margin-inline:auto;padding-inline:var(--pad)}
+.nb{white-space:nowrap}
+.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+section{scroll-margin-top:88px}
+
+/* Кнопки */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:46px;padding:0 18px;border-radius:10px;border:1px solid var(--line-strong);
+  font-weight:500;font-size:.9375rem;line-height:1;white-space:nowrap;
+  transition:background-color .18s,border-color .18s,color .18s,transform .16s var(--ease);
+}
+.btn:active,.leg:active,.txt:active,.icon-btn:active{transform:scale(.97)}
+.btn-main{background:var(--text);border-color:var(--text);color:#0D0E10}
+.btn-sm{min-height:40px;padding:0 14px;font-size:.875rem;border-radius:9px}
+.txt{
+  display:inline-flex;align-items:center;gap:7px;min-height:40px;font-size:.9375rem;font-weight:500;
+  text-decoration:underline;text-decoration-color:rgba(255,255,255,.28);text-underline-offset:5px;text-decoration-thickness:1px;
+  transition:text-decoration-color .18s,transform .16s var(--ease);
+}
+.icon-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:9px;color:var(--muted);transition:color .18s,background-color .18s,transform .16s var(--ease)}
+@media (hover:hover){
+  .btn:hover{background:var(--surface);border-color:rgba(255,255,255,.3)}
+  .btn-main:hover{background:#fff;border-color:#fff}
+  .txt:hover{text-decoration-color:var(--text)}
+  .icon-btn:hover{color:var(--text);background:var(--surface)}
+}
+
+/* Шапка */
+.top{position:sticky;top:0;z-index:20;background:rgba(13,14,16,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .25s}
+.top.is-past{border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:36px;height:64px}
+.top-name{font:500 .9375rem/1 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-block:14px}
+.top nav{display:flex;gap:4px;font-size:.875rem;color:var(--muted)}
+.top nav a{padding:10px 12px;border-radius:8px;transition:color .18s}
+.top nav a:hover{color:var(--text)}
+.top-act{display:flex;align-items:center;gap:4px;margin-left:auto;transition:opacity .22s,transform .3s var(--ease),visibility .22s}
+.js .top:not(.is-past) .top-act{opacity:0;visibility:hidden;transform:translateY(-6px)}
+
+/* Первый экран */
+.hero{padding-block:clamp(48px,7vw,92px) clamp(44px,5vw,68px)}
+h1{font-size:clamp(2.125rem,1.1rem + 5vw,4.5rem);line-height:1.04;letter-spacing:-.03em}
+h1 span{display:block}
+h1 .nb{display:inline}
+h1 .role{color:var(--muted)}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px 64px;margin-top:clamp(24px,3vw,36px)}
+.hero-row p{max-width:58ch;font-size:clamp(1rem,.95rem + .25vw,1.125rem);color:var(--muted);text-wrap:pretty}
+.hero-row strong{font-weight:500;color:var(--text)}
+.hero-act{display:flex;flex-wrap:wrap;gap:10px;flex:none}
+
+/* Просмотр кейсов */
+.viewer{margin-top:22px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 36px 64px -36px rgba(0,0,0,.8);overflow:hidden}
+.tabs{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px;border-bottom:1px solid var(--line)}
+.tabs-ind{position:absolute;top:0;left:0;border-radius:10px;background:var(--raised);box-shadow:0 8px 16px -10px rgba(0,0,0,.75);transition:transform .36s var(--ease),width .36s var(--ease),height .36s var(--ease)}
+.tab{position:relative;display:flex;flex-direction:column;gap:3px;padding:12px 18px 13px;border-radius:10px;transition:transform .16s var(--ease)}
+.tab:active{transform:scale(.985)}
+.tab:focus-visible{outline-offset:-2px;border-radius:10px}
+.tab-name{font-weight:500;font-size:.9375rem;line-height:1.35;color:var(--muted);transition:color .2s}
+.tab-note{font-size:.8125rem;line-height:1.4;color:var(--muted)}
+.tab[aria-selected="true"] .tab-name,.tab:hover .tab-name{color:var(--text)}
+.stage{overflow:hidden}
+.panel{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.panel+.panel{min-height:432px}
+.panel[hidden]{display:none}
+.brief{display:flex;flex-direction:column;padding:32px;border-right:1px solid var(--line)}
+.brief h3{font-size:1.5rem;line-height:1.22;letter-spacing:-.018em}
+.brief>p{margin-top:12px;color:var(--muted);text-wrap:pretty}
+.facts{margin-top:28px}
+.facts div{display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line)}
+.facts dd{order:-1;font-weight:500;white-space:nowrap}
+.facts dt{font-size:.875rem;line-height:1.45;color:var(--muted)}
+.facts .main{display:flex;flex-direction:column;gap:2px;padding:0 0 22px;border:0}
+.facts .main dd{font-size:clamp(1.75rem,2.9vw,2.5rem);line-height:1.1;letter-spacing:-.035em}
+.facts .main dt{font-size:1rem}
+.brief .txt{margin-top:auto;align-self:flex-start}
+.brief .gap{height:20px;flex:none}
+
+/* Карта */
+.figure{min-width:0;display:flex;flex-direction:column}
+.map{position:relative;height:clamp(320px,36vw,456px);background:var(--sea);overflow:hidden}
+.map svg.chart{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none}
+.map.can-hit{cursor:pointer}
+.grat{fill:none;stroke:rgba(255,255,255,.05)}
+.land{fill:var(--land);stroke:rgba(255,255,255,.13);stroke-linejoin:round}
+.lake{fill:var(--sea);stroke:rgba(255,255,255,.1)}
+.polar{fill:none;stroke:rgba(255,255,255,.2);stroke-dasharray:1 5;stroke-linecap:round}
+.edge{fill:none;stroke:#7B8089;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:stroke .16s}
+.edge.river{stroke-dasharray:7 4}
+.edge.road{stroke-dasharray:1.5 5;stroke-width:2}
+.edge.is-hover{stroke:var(--text)}
+.edge.is-closed{stroke:#4A4E55;stroke-dasharray:2 6}
+.preview,.route{fill:none;stroke:var(--ice);stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.preview{stroke-width:1.5;opacity:.5}
+.route{stroke-width:2.5;stroke-dasharray:1}
+.cross circle{fill:var(--sea);stroke:#7B8089}
+.cross path{stroke:var(--text);stroke-width:1.5;stroke-linecap:round}
+.node{fill:var(--sea);stroke:#A1A1AA;stroke-width:1.5;transition:fill .16s,stroke .16s}
+.node.base{fill:#A1A1AA}
+.node.via{stroke:none;fill:#7B8089}
+.node.is-hover{stroke:var(--text)}
+.node.is-on{stroke:var(--ice);fill:var(--sea)}
+.node.base.is-on,.node.is-dest,.node.via.is-on{fill:var(--ice)}
+.ring{fill:none;stroke:var(--ice);stroke-opacity:.45}
+.lbl{font:500 13px/1 var(--body);fill:var(--muted);paint-order:stroke;stroke:var(--sea);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.lbl.via{font-weight:400;font-size:12px}
+.lbl.is-on{fill:var(--text)}
+.narrow .lbl{font-size:12px}
+.narrow .lbl:not(.is-on),.narrow .lbl.via{display:none}
+.tip{position:absolute;top:0;left:0;max-width:250px;padding:10px 12px;border-radius:10px;background:#24272C;border:1px solid var(--line-strong);box-shadow:0 14px 28px -12px rgba(0,0,0,.85);font-size:.8125rem;line-height:1.5;color:var(--muted);pointer-events:none;opacity:0;transition:opacity .14s}
+.tip.is-on{opacity:1}
+.tip b{display:block;font-weight:500;font-size:.875rem;color:var(--text)}
+.tip span{display:block}
+.plan{padding:18px 24px 22px;border-top:1px solid var(--line)}
+.plan-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;min-height:44px}
+.pick{display:flex;align-items:center;gap:12px;font-size:.875rem;color:var(--muted)}
+.sel{position:relative;display:block}
+.sel select{appearance:none;-webkit-appearance:none;min-height:40px;padding:0 38px 0 13px;border-radius:9px;border:1px solid var(--line-strong);background:var(--surface);color:var(--text);font-weight:500;font-size:.9375rem;cursor:pointer;transition:border-color .18s}
+.sel select:hover{border-color:rgba(255,255,255,.32)}
+.sel .i{position:absolute;right:12px;top:12px;width:16px;height:16px;pointer-events:none;color:var(--muted)}
+.total{font-size:.875rem;color:var(--muted)}
+.total b{font-weight:500;font-size:1.25rem;letter-spacing:-.015em;color:var(--text);margin-right:8px}
+#reset{margin-left:auto;font-size:.875rem}
+#reset[hidden]{display:none}
+.legs{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;margin-top:12px;min-height:88px}
+.leg{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 11px 0 13px;border-radius:9px;background:rgba(255,255,255,.05);font-size:.8438rem;line-height:1.3;transition:background-color .18s,transform .16s var(--ease)}
+.leg:hover{background:rgba(255,255,255,.1)}
+.leg span{color:var(--muted);white-space:nowrap}
+.leg .i{width:15px;height:15px;color:var(--muted)}
+.leg.is-closed{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.leg.is-closed>b{text-decoration:line-through;text-decoration-color:var(--muted);color:var(--muted)}
+.leg b{font-weight:500}
+.note{margin-top:14px;font-size:.8125rem;line-height:1.55;color:var(--muted);max-width:86ch;text-wrap:pretty}
+
+/* Количественные фигуры */
+.count{justify-content:center;gap:52px;padding:44px 40px;background:var(--sea)}
+.count p{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;color:var(--muted)}
+.count p b{font-weight:500;font-size:clamp(3rem,5.6vw,4.5rem);line-height:1;letter-spacing:-.045em;color:var(--text)}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,10px);row-gap:8px;margin-top:20px}
+.cells i{width:4px;height:20px;border-radius:1px;background:#6E727A}
+.cells.lit i{background:var(--text)}
+.cells.fifty{grid-template-columns:repeat(50,minmax(0,13px))}
+.cells.fifty i{height:30px}
+.count .note{margin:0}
+.panel:not([hidden]) .cells{animation:sweep .7s var(--ease)}
+@keyframes sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+/* Реестр и контакты: та же ось, что и в просмотре кейсов */
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);padding-top:clamp(80px,10vw,136px)}
+.split>div:first-child{padding-right:32px}
+.split>div>p{margin-top:14px;color:var(--muted);max-width:34ch;text-wrap:pretty}
+.reg,.links{border-bottom:1px solid var(--line)}
+.reg>li,.links>li{border-top:1px solid var(--line)}
+.reg h3{font:inherit}
+.reg button{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 18px;gap:24px;align-items:center;width:100%;min-height:64px;padding:14px 4px}
+.reg button b{font:500 1.0625rem/1.35 var(--display);letter-spacing:-.008em}
+.reg button span{font-size:.9375rem;line-height:1.4;color:var(--muted);transition:color .18s}
+.reg button .i{color:var(--muted);transition:transform .3s var(--ease),color .18s}
+.reg button:hover span,.reg button:hover .i{color:var(--text)}
+.reg button:active b,.reg button:active span{transform:scale(.99);transform-origin:left}
+.reg [aria-expanded="true"] .i{transform:rotate(45deg);color:var(--text)}
+.more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .32s var(--ease),visibility .32s}
+.more>div{overflow:hidden;min-height:0}
+.more.is-open{grid-template-rows:1fr;visibility:visible}
+.more dl{display:grid;gap:6px;padding:2px 4px 0}
+.more dl div{display:grid;grid-template-columns:112px 1fr;gap:16px}
+.more dt{color:var(--muted);font-size:.9375rem}
+.more dd{font-size:.9375rem;text-wrap:pretty}
+.more .txt{margin:8px 4px 18px}
+.js .more:not(.is-open) .txt{pointer-events:none}
+.links>li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;gap:12px 24px;align-items:center;min-height:80px;padding:16px 4px}
+.links b{display:flex;align-items:center;gap:13px;font:500 1.0625rem/1.3 var(--display)}
+.links b .i{color:var(--muted)}
+.links>li>span{font-size:.9375rem;color:var(--muted);overflow-wrap:anywhere}
+.links-act{display:flex;gap:8px;justify-content:flex-end}
+footer{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:clamp(56px,7vw,96px) 32px;font-size:.875rem;color:var(--muted)}
+
+/* Сообщение о заглушке */
+.toast{position:fixed;z-index:40;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));width:max-content;max-width:min(440px,calc(100vw - 32px));padding:13px 16px;border-radius:12px;background:#24272C;border:1px solid var(--line-strong);box-shadow:0 20px 36px -16px rgba(0,0,0,.9);font-size:.875rem;line-height:1.5;opacity:0;visibility:hidden;transform:translate(-50%,12px);transition:opacity .2s,transform .3s var(--ease),visibility .2s}
+.toast.is-on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.toast span{display:block;color:var(--muted)}
+
+@media (max-width:960px){
+  .hero-row{flex-direction:column;align-items:flex-start}
+  .panel,.split{grid-template-columns:minmax(0,1fr)}
+  .panel+.panel{min-height:0}
+  .brief{border-right:0;border-bottom:1px solid var(--line)}
+  .map{height:clamp(300px,56vw,440px)}
+  .split{gap:28px}
+  .split>div>p{max-width:56ch}
+}
+@media (max-width:720px){
+  .top nav{display:none}
+  .top .wrap{gap:12px;height:60px}
+  .hero-act{width:100%}
+  .hero-act .btn{flex:1 1 auto}
+  .tabs{grid-template-columns:minmax(0,1fr)}
+  .tab{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px;padding:12px 14px}
+  .brief{padding:24px 20px}
+  .plan{padding:16px 20px 22px}
+  .legs{min-height:0}
+  .leg{width:100%;min-height:44px}
+  .leg b{flex:1}
+  #reset{margin-left:0}
+  .count{padding:32px 20px;gap:40px}
+  .cells.fifty{grid-template-columns:repeat(25,minmax(0,12px))}
+  .cells.fifty i{height:20px}
+  .reg button{grid-template-columns:minmax(0,1fr) 18px;gap:2px 16px}
+  .reg button span{grid-row:2;grid-column:1}
+  .reg button .i{grid-row:1/3;grid-column:2}
+  .more dl div{grid-template-columns:96px 1fr}
+  .links>li{grid-template-columns:minmax(0,1fr) auto}
+  .links>li>span{grid-row:2;grid-column:1/-1}
+  .links>li:last-child .links-act{grid-column:1/-1;justify-content:flex-start}
+}
+@media (max-width:420px){.top-act [data-link="github"]{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="top-name" href="#hero">Игорь Глуховский</a>
+    <nav aria-label="Разделы">
+      <a href="#cases">Кейсы</a>
+      <a href="#projects">Проекты</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="top-act">
+      <a class="icon-btn" data-link="telegram" href="#contacts" aria-label="Telegram"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg></a>
+      <a class="icon-btn" data-link="github" href="#contacts" aria-label="GitHub"><svg class="i" aria-hidden="true"><use href="#i-git"/></svg></a>
+      <a class="btn btn-main btn-sm" data-link="resume" href="#contacts">Резюме PDF</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" id="hero">
+    <h1>
+      <span>Игорь Глуховский</span>
+      <span class="role"><span class="nb">AI-инженер</span> и <span class="nb">продакт-билдер</span></span>
+    </h1>
+    <div class="hero-row">
+      <p>НИТУ МИСИС, бизнес-информатика. PM в ITAM. Главный кейс: <strong>«Северный завоз AI»</strong>, мультиагентная система логистики Крайнего Севера. <strong>1-е место и 500&nbsp;000&nbsp;₽</strong> на IX Авиахакатоне МАИ, кейс Т1.</p>
+      <div class="hero-act" id="hero-act">
+        <a class="btn btn-main" data-link="resume" href="#contacts"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg>Резюме PDF</a>
+        <a class="btn" data-link="telegram" href="#contacts"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Telegram</a>
+        <a class="btn" data-link="github" href="#contacts"><svg class="i" aria-hidden="true"><use href="#i-git"/></svg>GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="cases" aria-labelledby="h-cases">
+    <h2 id="h-cases">Три главных кейса</h2>
+    <div class="viewer">
+      <div class="tabs" role="tablist" aria-label="Главные кейсы">
+        <span class="tabs-ind" aria-hidden="true"></span>
+        <button class="tab" type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true"><span class="tab-name">Северный завоз AI</span><span class="tab-note">1-е место, 500&nbsp;000&nbsp;₽</span></button>
+        <button class="tab" type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false"><span class="tab-name">ITAM Community Bot</span><span class="tab-note">PM, 45 задач в работе</span></button>
+        <button class="tab" type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false"><span class="tab-name">Цифровой механик</span><span class="tab-note">Топ-12, ИИкузница</span></button>
+      </div>
+
+      <div class="stage">
+        <article class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+          <div class="brief">
+            <h3>Мультиагентная система логистики Крайнего Севера</h3>
+            <p>IX Авиахакатон МАИ, кейс Т1. Первое место и 500&nbsp;000&nbsp;₽.</p>
+            <dl class="facts">
+              <div class="main"><dt>экономии</dt><dd>+243,95 млн&nbsp;₽</dd></div>
+              <div><dt>MAE, средняя абсолютная ошибка</dt><dd>−18,4%</dd></div>
+              <div><dt>ROC-AUC, качество классификации</dt><dd>0,9979</dd></div>
+              <div><dt>время работы оптимизатора HiGHS</dt><dd>&lt;12&nbsp;мс</dd></div>
+            </dl>
+            <span class="gap"></span>
+            <a class="txt" data-link="telegram" href="#contacts">Обсудить кейс в Telegram<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+          </div>
+          <div class="figure">
+            <div class="map" id="map">
+              <svg class="chart" id="chart" role="img" aria-label="Схема северных маршрутов: пять баз отправления и десять пунктов назначения. Тот же маршрут доступен списком под картой."></svg>
+              <div class="tip" id="tip" aria-hidden="true"></div>
+            </div>
+            <div class="plan">
+              <div class="plan-top">
+                <label class="pick"><span>Куда везём</span><span class="sel"><select id="dest"></select><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></span></label>
+                <p class="total" id="total" role="status"></p>
+                <button class="txt" type="button" id="reset" hidden>Открыть все участки</button>
+              </div>
+              <ol class="legs" id="legs" aria-label="Участки маршрута"></ol>
+              <p class="note">Закройте участок на карте или в списке, и кратчайший путь пересчитается. Это иллюстрация задачи на реальных координатах: длины посчитаны в браузере по опорным точкам и не относятся к метрикам проекта.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
+          <div class="brief">
+            <h3>Роль PM: ведение задач и аудит эндпоинтов</h3>
+            <p>В ITAM Community Bot отвечаю за проект как PM. В работе 45 задач, аудит охватил 131 эндпоинт.</p>
+            <span class="gap"></span>
+            <a class="txt" data-link="telegram" href="#contacts">Обсудить кейс в Telegram<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+          </div>
+          <div class="figure count">
+            <div><p><b>131</b> эндпоинт в аудите</p><div class="cells" data-n="131" aria-hidden="true"></div></div>
+            <div><p><b>45</b> задач в работе</p><div class="cells lit" data-n="45" aria-hidden="true"></div></div>
+            <p class="note">Один штрих равен одному эндпоинту или одной задаче.</p>
+          </div>
+        </article>
+
+        <article class="panel" role="tabpanel" id="p3" aria-labelledby="t3">
+          <div class="brief">
+            <h3>Топ-12 и максимальный балл за технический этап</h3>
+            <p>«Цифровой механик», ИИкузница «Софтлайн Решения». Проект вошёл в Топ-12.</p>
+            <span class="gap"></span>
+            <a class="txt" data-link="telegram" href="#contacts">Обсудить кейс в Telegram<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+          </div>
+          <div class="figure count">
+            <div><p><b>100/100</b> на техническом этапе</p><div class="cells lit fifty" data-n="100" aria-hidden="true"></div></div>
+            <p class="note">Один штрих равен одному баллу.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap split" id="projects" aria-labelledby="h-projects">
+    <div><h2 id="h-projects">Остальные проекты</h2><p>Нажмите на строку, чтобы раскрыть детали.</p></div>
+    <ul class="reg">
+      <li>
+        <h3><button type="button" aria-expanded="false" aria-controls="r1"><b>82-е «Дни науки» НИТУ МИСИС</b><span>1-е место</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+        <div class="more" id="r1"><div>
+          <dl><div><dt>Результат</dt><dd>1-е место</dd></div><div><dt>Формат</dt><dd>Сольный доклад</dd></div><div><dt>Площадка</dt><dd>НИТУ МИСИС</dd></div></dl>
+          <a class="txt" data-link="telegram" href="#contacts">Спросить о докладе<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div></div>
+      </li>
+      <li>
+        <h3><button type="button" aria-expanded="false" aria-controls="r2"><b>Praktika.PRO</b><span>Коммерческий пилот</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+        <div class="more" id="r2"><div>
+          <dl><div><dt>Стадия</dt><dd>Коммерческий пилот. Детали можно уточнить напрямую.</dd></div></dl>
+          <a class="txt" data-link="telegram" href="#contacts">Спросить о пилоте<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div></div>
+      </li>
+      <li>
+        <h3><button type="button" aria-expanded="false" aria-controls="r3"><b>«Простор AI» v3.0</b><span>AI-ассистент риелтора</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+        <div class="more" id="r3"><div>
+          <dl><div><dt>Состав</dt><dd>AI-ассистент риелтора, Telegram Mini App и CRM</dd></div><div><dt>Версия</dt><dd>3.0</dd></div></dl>
+          <a class="txt" data-link="telegram" href="#contacts">Спросить о проекте<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div></div>
+      </li>
+      <li>
+        <h3><button type="button" aria-expanded="false" aria-controls="r4"><b>VMACH-assistant</b><span>Тренажёр по архитектуре ЭВМ</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+        <div class="more" id="r4"><div>
+          <dl><div><dt>Тема</dt><dd>Архитектура ЭВМ</dd></div><div><dt>Формат</dt><dd>Офлайн-тренажёр, работает без интернета</dd></div></dl>
+          <a class="txt" data-link="telegram" href="#contacts">Спросить о тренажёре<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="wrap split" id="contacts" aria-labelledby="h-contacts">
+    <div><h2 id="h-contacts">Связаться</h2><p>Напишите в Telegram, загляните на GitHub или заберите резюме одним файлом.</p></div>
+    <ul class="links">
+      <li><b><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Telegram</b><span data-val="telegram">адрес не указан</span><div class="links-act"><a class="btn btn-sm" data-link="telegram" href="#contacts">Написать<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></div></li>
+      <li><b><svg class="i" aria-hidden="true"><use href="#i-git"/></svg>GitHub</b><span data-val="github">адрес не указан</span><div class="links-act"><a class="btn btn-sm" data-link="github" href="#contacts">Перейти<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></div></li>
+      <li><b><svg class="i" aria-hidden="true"><use href="#i-file"/></svg>Резюме PDF</b><span data-val="resume">файл не добавлен</span><div class="links-act"><a class="btn btn-sm" data-link="resume" href="#contacts">Открыть<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><a class="btn btn-sm" data-link="resume" data-download href="#contacts">Скачать<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></div></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap"><span>Игорь Глуховский</span><a class="txt" href="#hero">Наверх</a></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ===== ЗАПОЛНИТЕ ПЕРЕД ПУБЛИКАЦИЕЙ =====
+   Пока строка пустая, кнопка показывает сообщение-заглушку.
+   Укажите полный адрес профиля, а для резюме путь к PDF-файлу. */
+const LINKS = {
+  telegram: '',
+  github: '',
+  resume: ''
+};
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EASE = 'cubic-bezier(.22,.8,.24,1)';
+document.documentElement.classList.add('js');
+
+/* ---------- Ссылки и заглушки ---------- */
+const STUB = {
+  telegram: ['Адрес Telegram ещё не указан', 'Впишите его в LINKS.telegram в начале скрипта.'],
+  github: ['Адрес GitHub ещё не указан', 'Впишите его в LINKS.github в начале скрипта.'],
+  resume: ['Файл резюме ещё не добавлен', 'Укажите путь к PDF в LINKS.resume в начале скрипта.']
+};
+const toastEl = $('#toast');
+let toastTimer;
+function toast([title, text]) {
+  toastEl.innerHTML = `${title}<span>${text}</span>`;
+  toastEl.classList.add('is-on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('is-on'), 4500);
+}
+$$('[data-link]').forEach(a => {
+  const key = a.dataset.link, url = LINKS[key];
+  if (url) {
+    a.href = url;
+    if (a.hasAttribute('data-download')) a.setAttribute('download', '');
+    else { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+  } else {
+    a.addEventListener('click', e => { e.preventDefault(); toast(STUB[key]); });
+  }
+});
+$$('[data-val]').forEach(el => {
+  const url = LINKS[el.dataset.val];
+  if (url) el.textContent = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+});
+
+/* Переходы по якорям, в том числе внутри iframe */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.defaultPrevented) return;
+  const el = document.getElementById(a.getAttribute('href').slice(1));
+  if (!el) return;
+  e.preventDefault();
+  if (el.id === 'hero') window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+  else el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+});
+
+/* Действия в шапке появляются, когда кнопки первого экрана ушли из вида */
+new IntersectionObserver(([en]) => {
+  $('#top').classList.toggle('is-past', !en.isIntersecting && en.boundingClientRect.top < 100);
+}, { rootMargin: '-64px 0px 0px 0px' }).observe($('#hero-act'));
+
+/* ---------- Переключатель кейсов ---------- */
+const tabs = $$('.tab'), panels = $$('.panel'), ind = $('.tabs-ind'), stage = $('.stage');
+let active = 0, stageAnim;
+function moveInd(animate) {
+  const t = tabs[active];
+  if (!animate) ind.style.transition = 'none';
+  ind.style.width = t.offsetWidth + 'px';
+  ind.style.height = t.offsetHeight + 'px';
+  ind.style.transform = `translate(${t.offsetLeft}px,${t.offsetTop}px)`;
+  if (!animate) { void ind.offsetWidth; ind.style.transition = ''; }
+}
+function syncTabs() {
+  tabs.forEach((t, k) => {
+    t.setAttribute('aria-selected', k === active);
+    t.tabIndex = k === active ? 0 : -1;
+    panels[k].hidden = k !== active;
+  });
+}
+function selectTab(i, focus) {
+  if (i === active) return;
+  const dir = i > active ? 1 : -1, h0 = stage.offsetHeight;
+  if (stageAnim) stageAnim.cancel();
+  active = i;
+  syncTabs();
+  moveInd(true);
+  if (focus) tabs[i].focus();
+  if (calm || !stage.animate) return;
+  stageAnim = stage.animate([{ height: h0 + 'px' }, { height: stage.offsetHeight + 'px' }], { duration: 340, easing: EASE });
+  panels[i].animate([{ opacity: 0, transform: `translateX(${dir * 14}px)` }, { opacity: 1, transform: 'none' }], { duration: 300, easing: EASE });
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => selectTab(i));
+  t.addEventListener('keydown', e => {
+    const n = tabs.length;
+    const to = { ArrowRight: (i + 1) % n, ArrowDown: (i + 1) % n, ArrowLeft: (i + n - 1) % n, ArrowUp: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    selectTab(to, true);
+  });
+});
+$$('.cells').forEach(c => { c.innerHTML = '<i></i>'.repeat(+c.dataset.n); });
+syncTabs();
+new ResizeObserver(() => moveInd(false)).observe($('.tabs'));
+moveInd(false);
+
+/* ---------- Реестр ---------- */
+$$('.reg button').forEach(b => b.addEventListener('click', () => {
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', open);
+  document.getElementById(b.getAttribute('aria-controls')).classList.toggle('is-open', open);
+}));
+
+/* ---------- Карта маршрутов ----------
+   Реальные координаты [долгота, широта]; l: смещение и выравнивание подписи. */
+const NODES = {
+  mur: { n: 'Мурманск', c: [33.08, 68.97], base: 1, l: [-11, 4, 'end'] },
+  arh: { n: 'Архангельск', c: [40.54, 64.54], base: 1, l: [0, 22, 'middle'] },
+  kra: { n: 'Красноярск', c: [92.87, 56.01], base: 1, l: [0, 23, 'middle'] },
+  ust: { n: 'Усть-Кут', c: [105.77, 56.79], base: 1, l: [0, 23, 'middle'] },
+  vla: { n: 'Владивосток', c: [131.89, 43.12], base: 1, l: [-12, 5, 'end'] },
+  nar: { n: 'Нарьян-Мар', c: [53.01, 67.64], l: [0, 22, 'middle'] },
+  sab: { n: 'Сабетта', c: [72.07, 71.27], l: [0, 22, 'middle'] },
+  dik: { n: 'Диксон', c: [80.53, 73.51], l: [-4, -13, 'end'] },
+  dud: { n: 'Дудинка', c: [86.18, 69.41], l: [12, 5, 'start'] },
+  hat: { n: 'Хатанга', c: [102.47, 71.98], l: [0, 22, 'middle'] },
+  tik: { n: 'Тикси', c: [128.87, 71.64], l: [13, 15, 'start'] },
+  yak: { n: 'Якутск', c: [129.73, 62.03], l: [12, 17, 'start'] },
+  mag: { n: 'Магадан', c: [150.8, 59.56], l: [12, 5, 'start'] },
+  pev: { n: 'Певек', c: [170.31, 69.7], l: [-6, -12, 'end'] },
+  ana: { n: 'Анадырь', c: [177.51, 64.73], l: [-12, 9, 'end'] },
+  kar: { n: 'Карские Ворота', c: [58.3, 70.45], via: 1, l: [0, -11, 'middle'] },
+  vil: { n: 'Пролив Вилькицкого', c: [103.5, 77.95], via: 1, l: [0, -11, 'middle'] },
+  lap: { n: 'Пролив Лаперуза', c: [142, 45.85], via: 1, l: [9, 15, 'start'] }
+};
+const EDGES = [
+  ['mur', 'arh', 'sea', 'Баренцево и Белое моря', [[36, 69.6], [41.6, 68.3], [41.2, 66.6], [39.6, 65.3]]],
+  ['arh', 'nar', 'sea', 'Белое и Баренцево моря', [[39.3, 65.5], [41.7, 67], [42.4, 69], [49, 69.4], [53.6, 68.9]]],
+  ['mur', 'kar', 'sea', 'Баренцево море', [[36, 70], [47, 71]]],
+  ['nar', 'kar', 'sea', 'Печорское море', [[53.9, 69], [56.2, 69.9]]],
+  ['kar', 'sab', 'sea', 'Карское море', [[64, 71.9], [69, 73.6], [73.2, 72.9]]],
+  ['sab', 'dik', 'sea', 'Карское море', [[73.4, 73], [77, 73.8]]],
+  ['dik', 'dud', 'river', 'Енисейский залив и Енисей', [[81, 72.6], [83.2, 71], [83.4, 70]]],
+  ['kra', 'dud', 'river', 'Река Енисей', [[92.4, 58.3], [90.1, 61.6], [87.9, 65.8], [86.6, 67.5]]],
+  ['dik', 'vil', 'sea', 'Карское море', [[87, 75.6], [95, 77]]],
+  ['vil', 'hat', 'sea', 'Море Лаптевых и Хатанга', [[109, 77], [113.6, 75.6], [112.5, 74.1], [107, 73.2]]],
+  ['vil', 'tik', 'sea', 'Море Лаптевых', [[112, 77.4], [123, 75.2], [130.8, 72.8]]],
+  ['ust', 'yak', 'river', 'Река Лена', [[108.1, 57.8], [114.9, 60.7], [120.4, 60.4]]],
+  ['yak', 'tik', 'river', 'Река Лена', [[126.7, 63.9], [123.4, 66.8], [126.8, 70.3]]],
+  ['tik', 'pev', 'sea', 'Море Лаптевых и Восточно-Сибирское море', [[131.5, 72.6], [141, 73.1], [152, 71.9], [162, 70.6]]],
+  ['pev', 'ana', 'sea', 'Чукотское и Берингово моря', [[175, 70.4], [183, 69.2], [191, 66.2], [187.4, 63.8], [181, 64]]],
+  ['vla', 'lap', 'sea', 'Японское море', [[137, 44]]],
+  ['lap', 'mag', 'sea', 'Охотское море', [[147, 51], [150.4, 57]]],
+  ['lap', 'ana', 'sea', 'Охотское и Берингово моря', [[149, 48], [155.6, 50.3], [162.5, 53], [171.5, 59.2], [180.6, 61.8], [180.4, 63.8]]],
+  ['mag', 'yak', 'road', 'Автодорога «Колыма»', [[149.6, 62.6], [143.2, 64.5], [135.6, 62.7]]]
+].map(([a, b, mode, via, mid]) => ({ a, b, mode, via, geo: [NODES[a].c, ...mid, NODES[b].c] }));
+
+/* Упрощённая береговая линия */
+const COAST = [28,71,31,70.3,30,69.7,33,69.4,36,69.1,39.8,68.1,41.2,66.7,38.5,66.1,34.5,66.7,32.5,67.1,34.8,64.5,38,63.9,37,65.1,40.3,64.5,40,65.5,42.2,66.4,44.2,65.9,44,67,43.3,68.6,46,68.1,46.7,66.9,48.5,67.6,53,68.6,54.5,68.3,59,68.9,60.8,69.8,65,69.2,68.5,68.3,67,69.6,66.8,71,69,72.9,72.3,72.8,72,71.2,73.3,68.5,71.5,66.4,74,67,74.6,68.6,74,71,75,72.8,78,72.2,80.5,72,82.6,70.4,83.7,71.5,80.6,73.5,86.5,74.9,92,75.9,98,76.2,104.3,77.7,107,76.7,113,75.8,113.5,74.3,109,73.4,106,73,112,73.7,118.5,73.2,123.5,73.3,126.5,73.5,129.3,71.8,133,71.5,138.5,71.6,140,72.5,146,72.3,150,71.6,152.5,70.9,160,69.7,164,69.7,167.8,69.7,170.5,70.1,176,69.8,180,69,185,67.4,190.3,66.1,187.5,64.5,182,65.5,177.6,64.7,179.3,62.4,174,61.7,170.3,60,166,60.2,163.3,58,162.8,56.2,161.7,55,159.9,53,156.7,51,155.6,54,156,57,159,59.5,163.5,61.5,164,62.4,160,61.7,155,59.3,150.8,59.5,143,59.3,138,56.5,135.3,54.7,138.5,53.8,141.3,53.2,140.5,50.5,140.3,48.5,135.5,44.5,131.9,43.1,129.7,41,127.4,39.6,129.3,36,126.5,34.5,122,37,120,25,100,10,60,10,20,20,10,37,-9,37,-9,43,-2,48,4,51.5,9,54,14,54,20,54.5,21.2,57,24,57.2,23.5,59.2,28,59.5,29.5,60,25,60.1,21.5,60.8,21.3,62.5,25.3,65,24.5,65.8,21,63.8,17.2,61.5,18.8,60,16.5,57,12.5,56,11,59,8,58,5.5,59,5,61.5,10,63.7,12.5,66,16,68.6,22,70.3];
+const ISLES = [
+  [51.5,71.5,53,70.8,57.3,70.7,55.5,72.5,57,74,61,75.5,68.5,76.7,66,77,59,76,55.5,75.1,53,73.2],
+  [93,80,96,79,100,78.3,105,78.5,102,79.4,97,81],
+  [137.5,75.7,139,74.7,143.5,75,150.5,75.1,146,75.5,142,76],
+  [178.7,71.1,181.5,71,182.2,71.4,180,71.5],
+  [142,46.2,143.5,49,143.2,52.5,142.7,54.3,141.8,53.3,142.1,50.5,142,47.5]
+];
+const BAIKAL = [103.7,51.6,105.4,52.2,107.6,53.4,109.2,54.8,109.6,55.7,109.9,55.5,109.6,54.2,108.4,53,106.5,52.1,105,51.5];
+
+const RAD = Math.PI / 180, F0 = 66 * RAD;
+const pairs = a => { const o = []; for (let i = 0; i < a.length; i += 2) o.push([a[i], a[i + 1]]); return o; };
+/* Азимутальная равновеликая проекция Ламберта с центром 105° в. д., 66° с. ш. */
+function project([lon, lat]) {
+  const f = lat * RAD, d = (lon - 105) * RAD;
+  const c = Math.sin(F0) * Math.sin(f) + Math.cos(F0) * Math.cos(f) * Math.cos(d);
+  const k = Math.sqrt(2 / (1 + c));
+  return [k * Math.cos(f) * Math.sin(d), -k * (Math.cos(F0) * Math.sin(f) - Math.sin(F0) * Math.cos(f) * Math.cos(d))];
+}
+function arcKm([l1, p1], [l2, p2]) {
+  const a = Math.sin((p2 - p1) * RAD / 2) ** 2 + Math.cos(p1 * RAD) * Math.cos(p2 * RAD) * Math.sin((l2 - l1) * RAD / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(a));
+}
+function smooth(p, n = 8) {
+  const out = [p[0]];
+  for (let i = 0; i < p.length - 1; i++) {
+    const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], d = p[i + 2] || c;
+    for (let t = 1; t <= n; t++) {
+      const s = t / n, s2 = s * s, s3 = s2 * s;
+      out.push([0, 1].map(k => .5 * (2 * b[k] + (c[k] - a[k]) * s + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * s2 + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * s3)));
+    }
+  }
+  return out;
+}
+EDGES.forEach(e => {
+  let km = 0;
+  for (let i = 1; i < e.geo.length; i++) km += arcKm(e.geo[i - 1], e.geo[i]);
+  e.km = Math.round(km / 10) * 10;
+  e.raw = smooth(e.geo.map(project));
+  e.title = `${NODES[e.a].n} — ${NODES[e.b].n}`;
+});
+const ids = Object.keys(NODES);
+ids.forEach(id => { NODES[id].raw = project(NODES[id].c); });
+
+/* Кратчайшие пути от всех баз сразу (алгоритм Дейкстры) */
+function solve(shut) {
+  const dist = {}, prev = {}, left = new Set(ids);
+  ids.forEach(id => { dist[id] = NODES[id].base ? 0 : Infinity; });
+  while (left.size) {
+    let u = null;
+    left.forEach(id => { if (u === null || dist[id] < dist[u]) u = id; });
+    left.delete(u);
+    if (dist[u] === Infinity) break;
+    EDGES.forEach((e, i) => {
+      if (shut.has(i)) return;
+      const v = e.a === u ? e.b : e.b === u ? e.a : null;
+      if (v && left.has(v) && dist[u] + e.km < dist[v]) { dist[v] = dist[u] + e.km; prev[v] = { from: u, edge: i }; }
+    });
+  }
+  return { dist, prev };
+}
+function routeTo(id) {
+  if (!isFinite(sol.dist[id])) return null;
+  const legs = [];
+  let cur = id;
+  while (sol.prev[cur]) { const p = sol.prev[cur]; legs.unshift({ edge: p.edge, from: p.from, to: cur }); cur = p.from; }
+  return { base: cur, legs, km: sol.dist[id] };
+}
+
+const closed = new Set();
+const plain = solve(new Set());
+let sol = plain, dest = 'tik', hover = null;
+let W = 0, H = 0, S = 1, TX = 0, TY = 0;
+
+const map = $('#map'), chart = $('#chart'), tip = $('#tip');
+const destSel = $('#dest'), totalEl = $('#total'), legsEl = $('#legs'), resetBtn = $('#reset');
+const nf = new Intl.NumberFormat('ru-RU');
+const km = v => nf.format(v) + '\u00A0км';
+const plural = (n, f) => f[n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2];
+const P = ([x, y]) => [x * S + TX, y * S + TY];
+const D = (pts, close) => 'M' + pts.map(p => P(p).map(v => v.toFixed(1)).join(' ')).join('L') + (close ? 'Z' : '');
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+
+destSel.innerHTML = ids.filter(id => !NODES[id].base && !NODES[id].via)
+  .sort((a, b) => NODES[a].n.localeCompare(NODES[b].n, 'ru'))
+  .map(id => `<option value="${id}">${NODES[id].n}</option>`).join('');
+
+const rawAll = EDGES.flatMap(e => e.raw);
+const box = [0, 1].map(k => [Math.min(...rawAll.map(p => p[k])), Math.max(...rawAll.map(p => p[k]))]);
+
+function layout() {
+  W = map.clientWidth; H = map.clientHeight;
+  if (!W || !H) return false;
+  const narrow = W < 560;
+  map.classList.toggle('narrow', narrow);
+  const [l, r, t, b] = narrow ? [30, 24, 36, 32] : [56, 44, 46, 34];
+  const bw = box[0][1] - box[0][0], bh = box[1][1] - box[1][0];
+  S = Math.min((W - l - r) / bw, (H - t - b) / bh);
+  TX = l + (W - l - r - bw * S) / 2 - box[0][0] * S;
+  TY = t + (H - t - b - bh * S) / 2 - box[1][0] * S;
+
+  let grat = '';
+  for (let lon = 0; lon <= 220; lon += 20) {
+    const pts = []; for (let lat = 35; lat <= 85; lat += 5) pts.push(project([lon, lat]));
+    grat += D(pts);
+  }
+  const ringAt = lat => { const pts = []; for (let lon = -10; lon <= 230; lon += 5) pts.push(project([lon, lat])); return pts; };
+  [40, 50, 60, 70, 80].forEach(lat => { grat += D(ringAt(lat)); });
+
+  const shape = a => D(pairs(a).map(project), true);
+  const q1 = P(project([143, 66.56])), q2 = P(project([151, 66.56]));
+  const ang = Math.atan2(q2[1] - q1[1], q2[0] - q1[0]) / RAD;
+  const pc = [(q1[0] + q2[0]) / 2, (q1[1] + q2[1]) / 2 + 15];
+
+  let marks = '', labels = '';
+  const fs = narrow ? 12 : 13;
+  ids.forEach(id => {
+    const v = NODES[id], [x, y] = P(v.raw);
+    v.x = x; v.y = y;
+    marks += v.base
+      ? `<rect class="node base" data-id="${id}" x="${x - 4}" y="${y - 4}" width="8" height="8" rx="1.5"/>`
+      : `<circle class="node${v.via ? ' via' : ''}" data-id="${id}" cx="${x}" cy="${y}" r="${v.via ? 2.5 : 4}"/>`;
+    const tw = v.n.length * fs * .58, [dx, dy, an] = v.l;
+    let lx = x + dx;
+    if (an === 'middle') lx = Math.min(Math.max(lx, tw / 2 + 6), W - tw / 2 - 6);
+    if (an === 'end') lx = Math.max(lx, tw + 6);
+    if (an === 'start') lx = Math.min(lx, W - tw - 6);
+    labels += `<text class="lbl${v.via ? ' via' : ''}" data-id="${id}" x="${lx}" y="${y + dy}" text-anchor="${an}">${v.n}</text>`;
+  });
+
+  chart.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  chart.innerHTML =
+    `<path class="land" d="${shape(COAST)}${ISLES.map(shape).join('')}"/><path class="lake" d="${shape(BAIKAL)}"/>` +
+    `<path class="grat" d="${grat}"/><path class="polar" d="${D(ringAt(66.56))}"/>` +
+    (narrow ? '' : `<text class="lbl via" x="${pc[0]}" y="${pc[1]}" text-anchor="middle" transform="rotate(${ang} ${pc[0]} ${pc[1]})">Полярный круг</text>`) +
+    EDGES.map((e, i) => `<path class="edge ${e.mode}" data-edge="${i}" d="${D(e.raw)}"/>`).join('') +
+    `<path class="preview" d=""/><path class="route" pathLength="1" d=""/><g class="shut"></g><circle class="ring" r="9"/>` + marks + labels;
+  EDGES.forEach(e => { e.pts = e.raw.map(P); });
+  return true;
+}
+
+const rawRoute = r => r.legs.flatMap(l => { const e = EDGES[l.edge]; return e.a === l.from ? e.raw : [...e.raw].reverse(); });
+
+function paint(animate) {
+  if (!W) return;
+  const r = routeTo(dest);
+  const on = new Set(r ? r.legs.flatMap(l => [l.from, l.to]) : []);
+  $$('.edge', chart).forEach(p => {
+    const i = +p.dataset.edge;
+    p.classList.toggle('is-closed', closed.has(i));
+    p.classList.toggle('is-hover', !!hover && hover.edge === i);
+  });
+  $$('[data-id]', chart).forEach(n => {
+    const id = n.dataset.id;
+    n.classList.toggle('is-on', on.has(id) || id === dest);
+    n.classList.toggle('is-dest', id === dest);
+    n.classList.toggle('is-hover', !!hover && hover.node === id);
+  });
+  $('.shut', chart).innerHTML = [...closed].map(i => {
+    const [x, y] = EDGES[i].pts[EDGES[i].pts.length >> 1];
+    return `<g class="cross" transform="translate(${x} ${y})"><circle r="8"/><path d="M-3-3 3 3M3-3-3 3"/></g>`;
+  }).join('');
+  const ring = $('.ring', chart);
+  ring.setAttribute('cx', NODES[dest].x);
+  ring.setAttribute('cy', NODES[dest].y);
+
+  const hv = hover && hover.node && hover.node !== dest && !NODES[hover.node].base && !NODES[hover.node].via ? routeTo(hover.node) : null;
+  $('.preview', chart).setAttribute('d', hv ? D(rawRoute(hv)) : '');
+
+  const line = $('.route', chart);
+  line.setAttribute('d', r ? D(rawRoute(r)) : '');
+  if (animate && r && !calm && line.animate) {
+    line.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 760, easing: EASE });
+  }
+}
+
+function readout() {
+  const r = routeTo(dest), focused = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.edge : null;
+  destSel.value = dest;
+  if (r) {
+    const extra = r.km - plain.dist[dest], n = r.legs.length;
+    totalEl.innerHTML = `<b>${km(r.km)}</b>${extra > 0 ? `в обход, +${km(extra)} к исходному пути` : `${n} ${plural(n, ['участок', 'участка', 'участков'])} от базы ${NODES[r.base].n}`}`;
+  } else {
+    totalEl.innerHTML = '<b>Пути нет</b>откройте один из участков';
+  }
+  const open = r ? r.legs.map(l => {
+    const name = `${NODES[l.from].n} — ${NODES[l.to].n}`, e = EDGES[l.edge];
+    return `<li><button type="button" class="leg" data-edge="${l.edge}" aria-label="Закрыть участок ${name}, ${km(e.km)}"><b>${name}</b><span>${km(e.km)}</span>${icon('x')}</button></li>`;
+  }) : [];
+  const shut = [...closed].map(i =>
+    `<li><button type="button" class="leg is-closed" data-edge="${i}" aria-label="Открыть участок ${EDGES[i].title}"><b>${EDGES[i].title}</b><span>закрыт</span>${icon('back')}</button></li>`);
+  legsEl.innerHTML = [...open, ...shut].join('');
+  resetBtn.hidden = !closed.size;
+  if (focused != null) { const b = $(`[data-edge="${focused}"]`, legsEl); if (b) b.focus({ preventScroll: true }); }
+}
+
+function update() { sol = solve(closed); paint(true); readout(); }
+function toggleEdge(i) { closed.has(i) ? closed.delete(i) : closed.add(i); update(); }
+function setDest(id) { dest = id; update(); }
+
+destSel.addEventListener('change', () => setDest(destSel.value));
+legsEl.addEventListener('click', e => { const b = e.target.closest('[data-edge]'); if (b) toggleEdge(+b.dataset.edge); });
+resetBtn.addEventListener('click', () => { closed.clear(); update(); destSel.focus({ preventScroll: true }); });
+
+/* Ближайший к курсору пункт, затем ближайший участок */
+function pick(ev, rough) {
+  const b = map.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top;
+  let best = null, d = rough ? 24 : 15;
+  ids.forEach(id => { const q = Math.hypot(NODES[id].x - x, NODES[id].y - y); if (q < d) { d = q; best = { node: id, x: NODES[id].x, y: NODES[id].y }; } });
+  if (best) return best;
+  d = rough ? 18 : 10;
+  EDGES.forEach((e, i) => {
+    for (let k = 1; k < e.pts.length; k++) {
+      const [ax, ay] = e.pts[k - 1], [bx, by] = e.pts[k], ux = bx - ax, uy = by - ay;
+      const t = Math.max(0, Math.min(1, ((x - ax) * ux + (y - ay) * uy) / (ux * ux + uy * uy || 1)));
+      const px = ax + ux * t, py = ay + uy * t, q = Math.hypot(px - x, py - y);
+      if (q < d) { d = q; best = { edge: i, x: px, y: py }; }
+    }
+  });
+  return best;
+}
+function tipRows(h) {
+  if (h.edge !== undefined) {
+    const e = EDGES[h.edge];
+    return [e.title, e.via, km(e.km), closed.has(h.edge) ? 'Закрыт. Нажмите, чтобы открыть' : 'Нажмите, чтобы закрыть участок'];
+  }
+  const v = NODES[h.node];
+  if (v.base) return [v.n, 'База отправления'];
+  if (v.via) return [v.n, 'Узел морского пути'];
+  const r = routeTo(h.node);
+  if (!r) return [v.n, 'Все пути закрыты'];
+  const n = r.legs.length;
+  return [v.n, `Ближайшая база: ${NODES[r.base].n}`, `${km(r.km)}, ${n} ${plural(n, ['участок', 'участка', 'участков'])}`, h.node === dest ? 'Текущий маршрут' : 'Нажмите, чтобы построить маршрут'];
+}
+function showTip(h) {
+  map.classList.toggle('can-hit', !!h && (h.edge !== undefined || !(NODES[h.node].base || NODES[h.node].via)));
+  if (!h) { tip.classList.remove('is-on'); return; }
+  const [title, ...rest] = tipRows(h);
+  tip.innerHTML = `<b>${title}</b>` + rest.map(t => `<span>${t}</span>`).join('');
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  const x = Math.min(Math.max(h.x - tw / 2, 8), Math.max(8, W - tw - 8));
+  let y = h.y - th - 16;
+  if (y < 8) y = Math.min(h.y + 18, H - th - 8);
+  tip.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+  tip.classList.add('is-on');
+}
+const same = (a, b) => (a ? a.node + '/' + a.edge : '') === (b ? b.node + '/' + b.edge : '');
+map.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch' || !W) return;
+  const h = pick(e, false), changed = !same(h, hover);
+  hover = h;
+  if (changed) { paint(false); showTip(h); }
+});
+map.addEventListener('pointerleave', e => {
+  if (e.pointerType === 'touch') return;
+  hover = null; paint(false); showTip(null);
+});
+let lastTouch = false;
+map.addEventListener('pointerdown', e => { lastTouch = e.pointerType === 'touch'; });
+map.addEventListener('click', e => {
+  if (!W) return;
+  const h = pick(e, lastTouch);
+  hover = lastTouch ? null : h;
+  if (h && h.edge !== undefined) toggleEdge(h.edge);
+  else if (h && !NODES[h.node].base && !NODES[h.node].via && h.node !== dest) setDest(h.node);
+  showTip(h);
+});
+document.addEventListener('pointerdown', e => { if (!map.contains(e.target)) showTip(null); });
+
+let first = true;
+new ResizeObserver(() => {
+  if (!layout()) return;
+  showTip(null);
+  paint(first);
+  first = false;
+}).observe(map);
+readout();
+})();
+</script>
+</body>
+</html>

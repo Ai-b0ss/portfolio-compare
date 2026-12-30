@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Igor Glukhovskii — Portfolio Arena Showcase (8 Versions)</title>
+  <style>
+    :root {
+      --bg: #0b0c10; --surface: #14161d; --border: #252836;
+      --text: #eef0f6; --muted: #9aa0b4; --accent: #7c9cff;
+      --ok: #34d399; --err: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5; padding: 40px 20px 80px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    header { margin-bottom: 36px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+    h1 { margin: 0 0 8px; font-size: 28px; font-weight: 650; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin: 0; font-size: 15px; }
+    h2 { margin: 36px 0 14px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; display: flex; flex-direction: column; gap: 10px;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .card:hover { border-color: #3d445c; transform: translateY(-2px); }
+    .card-top { display: flex; gap: 8px; align-items: center; }
+    .badge {
+      font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px;
+      background: #1f2330; color: var(--muted); border: 1px solid var(--border);
+    }
+    .badge.accent { background: rgba(124,156,255,.15); color: #9eb6ff; border-color: rgba(124,156,255,.35); }
+    .badge.pro { background: rgba(167,139,250,.15); color: #c4b5fd; border-color: rgba(167,139,250,.35); }
+    .badge.fast { background: rgba(251,191,36,.12); color: #fcd34d; border-color: rgba(251,191,36,.3); }
+    .badge.ok { background: rgba(52,211,153,.12); color: var(--ok); border-color: rgba(52,211,153,.3); }
+    .badge.err { background: rgba(248,113,113,.15); color: var(--err); border-color: rgba(248,113,113,.35); }
+    h3 { margin: 2px 0 0; font-size: 18px; font-weight: 600; }
+    .meta { margin: 0; font-size: 13px; color: var(--muted); }
+    code { background: #0e1016; padding: 2px 6px; border-radius: 6px; font-size: 12px; color: #cfd6ea; }
+    .actions { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      text-decoration: none; font-size: 13px; font-weight: 550; padding: 8px 13px;
+      border-radius: 9px; transition: opacity .15s ease, background .15s ease;
+    }
+    .btn.primary { background: var(--text); color: #0b0c10; }
+    .btn.primary:hover { opacity: .88; }
+    .btn.ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .btn.ghost:hover { color: var(--text); border-color: #464e6a; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Portfolio Arena Showcase</h1>
+      <p class="sub">Все 8 победителей Design Arena (5 Pro React+TS+Vite + 3 Fast HTML) и текущий прод на Hugging Face Space.</p>
+    </header>
+
+    <h2>Pro-режим · с дизайн-скиллами (3 версии)</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-top"><span class="badge accent">Pro + Skills</span><span class="badge ok">Live Build</span></div>
+        <h3>Braun Tactile Glass</h3>
+        <p class="meta">Model: <code>claude-sonnet-5-6</code> · <code>/pro-ukra/</code></p>
+        <div class="actions">
+          <a class="btn primary" href="./pro-ukra/" target="_blank" rel="noopener">Открыть версию ↗</a>
+          <a class="btn ghost" href="https://glukhovsky-portfolio-0bgg.arcada.app" target="_blank" rel="noopener">Arcada Preview ↗</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="badge accent">Pro + Skills</span><span class="badge ok">Live Build</span></div>
+        <h3>Swiss Editorial Light</h3>
+        <p class="meta">Model: <code>qwen3.7-max</code> · <code>/pro-czech/</code></p>
+        <div class="actions">
+          <a class="btn primary" href="./pro-czech/" target="_blank" rel="noopener">Открыть версию ↗</a>
+          <a class="btn ghost" href="https://igor-glukhovskoy-portfoli-n5jg.arcada.app" target="_blank" rel="noopener">Arcada Preview ↗</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="badge accent">Pro + Skills</span><span class="badge ok">Live Build</span></div>
+        <h3>Nordic Blueprint</h3>
+        <p class="meta">Model: <code>hy4.1-flash</code> · <code>/pro-kazakh/</code></p>
+        <div class="actions">
+          <a class="btn primary" href="./pro-kazakh/" target="_blank" rel="noopener">Открыть версию ↗</a>
+          <a class="btn ghost" href="https://igor-glukhovsky-portfolio-thz3.arcada.app" target="_blank" rel="noopener">Arcada Preview ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <h2>Pro-режим · первая волна (2 версии)</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-top"><span class="badge pro">Pro</span><span class="badge ok">Live Build</span></div>
+        <h3>Tactile Liquid Glass</h3>
+        <p class="meta">Model: <code>gpt-6-astra-max</code> · <code>/pro-01/</code></p>
+        <div class="actions">
+          <a class="btn primary" href="./pro-01/" target="_blank" rel="noopener">Открыть версию ↗</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="badge pro">Pro</span><span class="badge ok">Live Build</span></div>
+        <h3>Obsidian Studio Dark</h3>
+        <p class="meta">Model: <code>mistral-5-nano</code> · <code>/pro-02/</code></p>
+        <div class="actions">
+          <a class="btn primary" href="./pro-02/" target="_blank" rel="noopener">Открыть версию ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <h2>Fast-режим · single-HTML (3 версии)</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-top"><span class="badge fast">Fast HTML</span><span class="badge ok">Static HTML</span></div>
+        <h3>Swiss Editorial Light</h3>
+        <p class="meta">Slot A (Fast) · <code>/fast-01/</code></p>
+        <div class="actions">
+          <a class="btn primary" href="./fast-01/" target="_blank" rel="noopener">Открыть версию ↗</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="badge fast">Fast HTML</span><span class="badge ok">Static HTML</span></div>
+        <h3>Tactile Liquid Glass</h3>
+        <p class="meta">Slot D (Fast) · <code>/fast-02/</code></p>
+        <div class="actions">
+          <a class="btn primary" href="./fast-02/" target="_blank" rel="noopener">Открыть версию ↗</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="badge fast">Fast HTML</span><span class="badge ok">Static HTML</span></div>
+        <h3>Obsidian Instrument Dark</h3>
+        <p class="meta">Slot D (Fast) · <code>/fast-03/</code></p>
+        <div class="actions">
+          <a class="btn primary" href="./fast-03/" target="_blank" rel="noopener">Открыть версию ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <h2>Текущий прод (Baseline)</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-top"><span class="badge ok">HF Space Live</span></div>
+        <h3>Текущее портфолио (29.12.2026)</h3>
+        <p class="meta"><code>i99er-igor-portfolio.static.hf.space</code></p>
+        <div class="actions">
+          <a class="btn primary" href="https://i99er-igor-portfolio.static.hf.space/" target="_blank" rel="noopener">Главная ↗</a>
+          <a class="btn ghost" href="https://i99er-igor-portfolio.static.hf.space/exhibition.html" target="_blank" rel="noopener">Exhibition ↗</a>
+          <a class="btn ghost" href="https://i99er-igor-portfolio.static.hf.space/casebook-v2.html" target="_blank" rel="noopener">Casebook v2 ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
